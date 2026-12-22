@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buniyaad Construction Company — Lahore (Sample Demo)</title>
+<meta name="description" content="Sample demo website for a Pakistani construction company: grey structure, turnkey homes, renovation, commercial construction, cost calculator and quote enquiry.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1c2430;background:#f6f4ef;line-height:1.55}
+a{color:#b3540a}img{max-width:100%;display:block}
+.top{background:#17202b;color:#fff;font-size:.86rem;padding:.45rem 1rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.top b{color:#ffb02e}.wrap{max-width:1140px;margin:auto;padding:0 1rem}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.1)}
+.nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0}.logo{font-weight:900;font-size:1.25rem;color:#17202b}.logo span{color:#e67e12}
+.logo small{display:block;font-size:.68rem;letter-spacing:.14em;color:#66707c;font-weight:700}
+nav{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap}nav a{color:#26313f;text-decoration:none;font-weight:650;font-size:.95rem}
+.burger{display:none;margin-left:auto;background:#17202b;color:#fff;border:0;border-radius:8px;padding:.5rem .8rem;font-size:1.1rem}
+.btn{display:inline-block;background:#e67e12;color:#fff!important;border:0;border-radius:10px;padding:.75rem 1.25rem;font-weight:800;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn.dark{background:#17202b}.btn.ghost{background:#fff;color:#17202b!important;border:2px solid #17202b}.btn.small{padding:.45rem .8rem;font-size:.9rem}
+.hero{background:#17202b;color:#fff}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:2.6rem 1rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.4rem 0}.hero h1 span{color:#ffb02e}
+.badge{display:inline-block;background:#ffb02e;color:#17202b;font-weight:800;border-radius:99px;padding:.25rem .8rem;font-size:.82rem}
+.hero img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero p{color:#d7dee8;font-size:1.06rem}.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:-1.6rem auto 0;position:relative;z-index:2}
+.stat{background:#fff;border-radius:14px;padding:1rem;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.1)}.stat b{font-size:1.55rem;color:#e67e12;display:block}
+section{padding:3.2rem 0}.kicker{color:#e67e12;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:.3rem 0 .6rem;color:#17202b}.sub{color:#5a6572;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1.4rem}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .pad{padding:1.05rem}.card h3{margin:.1rem 0 .4rem}.price{font-weight:900;color:#b3540a;font-size:1.08rem}
+.card ul{margin:.5rem 0;padding-left:1.15rem;color:#46525f}.meta{color:#66707c;font-size:.92rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.07);margin-top:1.2rem}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid #e7e2d8;vertical-align:top}th{background:#17202b;color:#fff}
+.tablewrap{overflow-x:auto}.note{background:#fff3df;border:1px solid #f0cf9a;border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1.3rem}
+.step{background:#17202b;color:#e8edf3;border-radius:14px;padding:1.1rem}.step b{color:#ffb02e;font-size:1.3rem;display:block}
+.panel{background:#fff;border-radius:18px;padding:1.5rem;box-shadow:0 8px 26px rgba(0,0,0,.09)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}label{font-weight:700;display:block;margin:.65rem 0 .25rem;font-size:.94rem}
+input,select,textarea{width:100%;padding:.72rem;border:1.5px solid #cfd6de;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:96px}.result{background:#17202b;color:#fff;border-radius:14px;padding:1.2rem;margin-top:1rem}
+.result b.big{font-size:1.7rem;color:#ffb02e;display:block}.err{color:#b00020;font-weight:700;min-height:1.3em}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.filters button{border:2px solid #17202b;background:#fff;border-radius:99px;padding:.4rem 1rem;font-weight:750;cursor:pointer}
+.filters button.on{background:#17202b;color:#fff}
+.gal figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08);cursor:pointer}
+.gal img{aspect-ratio:4/3;object-fit:cover;width:100%}.gal figcaption{padding:.85rem 1rem}.gal figcaption b{display:block}
+.team img{aspect-ratio:1;object-fit:cover}.role{color:#b3540a;font-weight:850}
+blockquote{margin:0;background:#fff;border-left:5px solid #ffb02e;border-radius:12px;padding:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.stars{color:#e67e12;letter-spacing:.15em}
+details{background:#fff;border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+summary{font-weight:800;cursor:pointer}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+footer{background:#17202b;color:#cfd8e2;padding:2.4rem 0;margin-top:1rem}footer b{color:#fff}
+.hidden{display:none!important}.modal{position:fixed;inset:0;background:rgba(10,15,22,.82);z-index:90;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal .box{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:1rem}
+.modal img{border-radius:12px;width:100%}.x{float:right;background:#17202b;color:#fff;border:0;border-radius:8px;padding:.4rem .8rem;cursor:pointer;font-weight:800}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;background:#17202b;color:#fff;padding:.8rem 1.2rem;border-radius:12px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.success{background:#e7f6ec;border:1.5px solid #58a773;border-radius:14px;padding:1.2rem;margin-top:1rem}.success b.ref{font-size:1.35rem;color:#146c2e}
+.adminbar{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+@media(max-width:820px){.hero .wrap,.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}form .row{grid-template-columns:1fr}
+nav{display:none;width:100%;flex-direction:column;padding:.6rem 0}nav.open{display:flex}.burger{display:block}.nav{flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><span><b>SAMPLE DEMO</b> — company, people, rates &amp; projects are sample data for presentation.</span><span>Mon–Sat 9:00 AM–7:00 PM · 0321-0000000 (sample)</span></div>
+<header><div class="wrap nav">
+<div class="logo">BUNIYAAD <span>BUILDERS</span><small>CONSTRUCTION COMPANY · LAHORE</small></div>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+<nav id="mainNav">
+<a href="#services">Services</a><a href="#rates">Rates</a><a href="#calculator">Cost Calculator</a><a href="#projects">Projects</a>
+<a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#faq">FAQ</a><a href="#quote">Get a Quote</a><a href="#admin">Admin</a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+<div><span class="badge">Lahore · Karachi · Islamabad — sample service areas</span>
+<h1>We build homes on a <span>mazboot buniyaad.</span></h1>
+<p>Grey structure se turnkey finishing tak — one accountable team, written rates per square foot, stage-wise payments and weekly photo updates on WhatsApp. Sample demo website for a Pakistani construction company.</p>
+<div class="cta"><a class="btn" href="#calculator">Estimate My Cost</a><a class="btn ghost" href="#quote">Request a Free Quote</a></div>
+<p class="meta" style="color:#aeb9c6">No hidden charges in the written estimate · Material brands named in the contract · Site visit before quotation</p></div>
+<img data-img="hero" alt="Two-storey house under construction with brick walls and scaffolding in Pakistan">
+</div></div>
+
+<div class="wrap stats">
+<div class="stat"><b>120+</b>Homes completed (sample)</div><div class="stat"><b>14 yrs</b>Experience (sample)</div>
+<div class="stat"><b>3 cities</b>Lahore, Karachi, Islamabad</div><div class="stat"><b>1 year</b>Workmanship warranty*</div>
+</div>
+
+<section id="services"><div class="wrap">
+<div class="kicker">Our Services</div><h2>Construction services with clear PKR rates</h2>
+<p class="sub">All rates below are <b>sample rates</b> for this demo. A real quotation is given after a site visit, soil condition check and final drawings — and is locked in writing before work starts.</p>
+<div class="grid">
+<article class="card"><img data-img="grey" alt="Unfinished grey structure house with concrete columns and block walls"><div class="pad">
+<h3>Grey Structure</h3><div class="price">PKR 3,200 / sq ft <span class="meta">(sample)</span></div>
+<ul><li>Excavation, foundation &amp; plinth</li><li>RCC columns, beams &amp; slabs</li><li>Brick/block masonry &amp; plaster</li><li>Staircase, mumty &amp; boundary wall option</li></ul>
+<p class="meta">Typical 10 marla double storey: 5–7 months.</p></div></article>
+<article class="card"><img data-img="turnkey" alt="Completed modern luxury house at dusk with warm lights"><div class="pad">
+<h3>Turnkey Home (Complete)</h3><div class="price">PKR 6,500 / sq ft <span class="meta">(sample, standard finish)</span></div>
+<ul><li>Grey structure + complete finishing</li><li>Tiles, paint, kitchen &amp; wardrobes</li><li>Sanitary, electrical &amp; false ceiling</li><li>Main gate, driveway &amp; lawn basics</li></ul>
+<p class="meta">Premium finish sample rate: PKR 8,500 / sq ft.</p></div></article>
+<article class="card"><img data-img="renovation" alt="Workers renovating a home interior, painting and fitting kitchen cabinets"><div class="pad">
+<h3>Renovation &amp; Remodelling</h3><div class="price">PKR 2,800 / sq ft <span class="meta">(sample, from)</span></div>
+<ul><li>Kitchen &amp; bathroom renovation</li><li>Flooring, paint &amp; ceiling upgrade</li><li>Extra floor / room addition</li><li>Waterproofing &amp; seepage repair</li></ul>
+<p class="meta">Final rate depends on existing condition survey.</p></div></article>
+<article class="card"><img data-img="machinery" alt="Excavator and tower crane on a commercial construction site"><div class="pad">
+<h3>Commercial Construction</h3><div class="price">PKR 5,800 / sq ft <span class="meta">(sample, from)</span></div>
+<ul><li>Plazas, shops &amp; office buildings</li><li>Warehouses &amp; industrial sheds</li><li>Basement &amp; parking structures</li><li>Fire, lift &amp; MEP coordination</li></ul>
+<p class="meta">Quoted per project after structural design.</p></div></article>
+</div></div></section>
+
+<section id="rates" style="background:#fff"><div class="wrap">
+<div class="kicker">Rate List</div><h2>Full sample price list (PKR)</h2>
+<div class="tablewrap"><table>
+<tr><th>Service</th><th>Sample rate</th><th>What is included</th><th>Typical time</th></tr>
+<tr><td><b>Grey structure</b></td><td>3,200 / sq ft</td><td>Foundation to plaster, RCC frame, masonry</td><td>5–7 months (10 marla)</td></tr>
+<tr><td><b>Turnkey — standard finish</b></td><td>6,500 / sq ft</td><td>Complete home, branded tiles/sanitary (named in contract)</td><td>10–14 months</td></tr>
+<tr><td><b>Turnkey — premium finish</b></td><td>8,500 / sq ft</td><td>Imported fittings, designer kitchen, smart wiring</td><td>12–16 months</td></tr>
+<tr><td><b>Renovation</b></td><td>2,800 / sq ft from</td><td>Depends on scope; survey first</td><td>4–10 weeks</td></tr>
+<tr><td><b>Commercial building</b></td><td>5,800 / sq ft from</td><td>Structure + basic finishing, MEP extra</td><td>Per project</td></tr>
+<tr><td>Architectural design &amp; map</td><td>80 / sq ft</td><td>Floor plans, elevation, submission drawings</td><td>2–3 weeks</td></tr>
+<tr><td>Structural drawings</td><td>40 / sq ft</td><td>Foundation &amp; RCC detailing by engineer</td><td>1–2 weeks</td></tr>
+<tr><td>Soil test</td><td>35,000 / plot</td><td>Bore log &amp; bearing capacity report</td><td>5–7 days</td></tr>
+<tr><td>Boundary wall</td><td>4,500 / running ft</td><td>9-inch wall, plaster both sides, coping</td><td>2–3 weeks</td></tr>
+<tr><td>Site supervision only</td><td>60,000 / month</td><td>Engineer visits, material &amp; quality checks</td><td>Monthly</td></tr>
+</table></div>
+<div class="note"><b>Payment plan (sample):</b> 10% booking &amp; mobilisation, then stage payments at foundation, each slab, plaster, flooring and handover. No stage is billed before it is completed and photographed for the client.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="kicker">How We Work</div><h2>From plot to keys — 6 clear steps</h2>
+<div class="steps">
+<div class="step"><b>1</b><strong>Site visit</strong><br>Plot measurement, soil &amp; access check — free within city (sample).</div>
+<div class="step"><b>2</b><strong>Design &amp; map</strong><br>Floor plan, elevation and authority approval support.</div>
+<div class="step"><b>3</b><strong>Written estimate</strong><br>Item-wise BOQ with material brands and rates.</div>
+<div class="step"><b>4</b><strong>Contract</strong><br>Timeline, payment stages and warranty in writing.</div>
+<div class="step"><b>5</b><strong>Construction</strong><br>Weekly photo/video updates, engineer supervision.</div>
+<div class="step"><b>6</b><strong>Handover</strong><br>Snag list clearance, keys, drawings &amp; warranty card.</div>
+</div></div></section>
+
+<section id="calculator" style="background:#fff"><div class="wrap">
+<div class="kicker">Cost Calculator</div><h2>Estimate your construction cost</h2>
+<p class="sub">Enter your plot size and floors. Covered area is estimated at 90% of plot area per floor. This is a <b>sample estimate only</b> — your written quotation after site visit is the final figure.</p>
+<div class="split" style="margin-top:1.3rem">
+<form class="panel" id="calcForm">
+<label for="calcSize">Plot size</label><input id="calcSize" type="number" min="1" step="any" value="10" required>
+<div class="row"><div><label for="calcUnit">Unit</label>
+<select id="calcUnit"><option value="marla" selected>Marla (272.25 sq ft)</option><option value="kanal">Kanal (5,445 sq ft)</option><option value="sqft">Square feet</option></select></div>
+<div><label for="calcFloors">Floors</label>
+<select id="calcFloors"><option value="1">Ground only</option><option value="2" selected>Ground + First</option><option value="3">Ground + 2 floors</option><option value="4">Ground + 3 floors</option></select></div></div>
+<label for="calcService">Construction type (sample rate)</label>
+<select id="calcService">
+<option value="grey">Grey Structure — PKR 3,200/sq ft</option>
+<option value="turnkey" selected>Turnkey Standard — PKR 6,500/sq ft</option>
+<option value="premium">Turnkey Premium — PKR 8,500/sq ft</option>
+<option value="renovation">Renovation — PKR 2,800/sq ft</option>
+<option value="commercial">Commercial — PKR 5,800/sq ft</option></select>
+<p class="err" id="calcErr"></p>
+<button class="btn" type="submit">Calculate Estimate</button>
+<button class="btn dark" type="button" id="calcToQuote">Use This in Quote Form</button>
+</form>
+<div class="result" id="calcResult" aria-live="polite">
+<span>Your sample estimate will appear here.</span>
+<b class="big">PKR —</b><span>Try: 10 marla, Ground + First, Turnkey Standard.</span>
+</div></div></div></section>
+
+<section id="projects"><div class="wrap">
+<div class="kicker">Completed Projects</div><h2>Recent work (sample projects)</h2>
+<div class="filters" id="projFilters">
+<button type="button" data-filter="all" class="on">All</button><button type="button" data-filter="Lahore">Lahore</button>
+<button type="button" data-filter="Karachi">Karachi</button><button type="button" data-filter="Islamabad">Islamabad</button>
+<button type="button" data-filter="Commercial">Commercial</button></div>
+<div class="grid" id="projectGrid"></div>
+<div class="tablewrap"><table>
+<tr><th>More completed projects (sample)</th><th>Area</th><th>City</th><th>Type</th><th>Duration</th><th>Year</th></tr>
+<tr><td>5 Marla family home, Johar Town</td><td>5 marla</td><td>Lahore</td><td>Turnkey</td><td>9 months</td><td>2024</td></tr>
+<tr><td>Grey structure, Bahria Town</td><td>10 marla</td><td>Karachi</td><td>Grey structure</td><td>6 months</td><td>2024</td></tr>
+<tr><td>Kitchen &amp; bath renovation, Clifton</td><td>2,400 sq ft flat</td><td>Karachi</td><td>Renovation</td><td>7 weeks</td><td>2025</td></tr>
+<tr><td>Warehouse shed, Sundar Industrial Estate</td><td>18,000 sq ft</td><td>Lahore</td><td>Commercial</td><td>8 months</td><td>2023</td></tr>
+</table></div>
+</div></section>
+
+<section id="gallery" style="background:#fff"><div class="wrap">
+<div class="kicker">Gallery</div><h2>On site, step by step</h2>
+<p class="sub">Tap any photo to view it larger. Captions describe the exact work shown.</p>
+<div class="grid gal" id="galleryGrid">
+<figure data-cap="Brick masonry in progress — trained mistris laying walls with helmets and safety vests."><img data-img="workers" alt="Construction workers in yellow helmets laying bricks"><figcaption><b>Brick masonry</b>Helmet &amp; vest safety on every site</figcaption></figure>
+<figure data-cap="Engineers checking the structural blueprint on site before slab pouring."><img data-img="blueprint" alt="Two engineers in white helmets reading a blueprint"><figcaption><b>Blueprint check</b>Engineer sign-off before every slab</figcaption></figure>
+<figure data-cap="Foundation steel reinforcement being tied before concrete pouring."><img data-img="foundation" alt="Steel reinforcement grid for house foundation"><figcaption><b>Foundation steel</b>Rebar spacing checked against drawings</figcaption></figure>
+<figure data-cap="Floor tile installation during finishing — levelling each tile before grouting."><img data-img="tiles" alt="Worker installing large floor tiles inside a new house"><figcaption><b>Tile finishing</b>Level-checked flooring, neat grout lines</figcaption></figure>
+</div></div></section>
+
+<section id="team"><div class="wrap">
+<div class="kicker">Our Team</div><h2>Meet the engineers (sample team)</h2>
+<p class="sub">Every project gets a named engineer and site supervisor — you always know who to call.</p>
+<div class="grid team">
+<article class="card"><img data-img="teamAhmed" alt="Portrait of Engr. Ahmed Raza wearing a white helmet"><div class="pad">
+<h3>Engr. Ahmed Raza</h3><div class="role">Chief Civil Engineer</div>
+<p class="meta">B.Sc Civil (UET) · 14 years experience<br>Phone: 0321-0000001 (sample)<br>Office: Mon–Sat, 9 AM–5 PM<br>Site visits: Tue &amp; Thu</p></div></article>
+<article class="card"><img data-img="teamFatima" alt="Portrait of Ar. Fatima Noor, architect"><div class="pad">
+<h3>Ar. Fatima Noor</h3><div class="role">Architect &amp; Design Head</div>
+<p class="meta">B.Arch · 9 years experience<br>Phone: 0321-0000002 (sample)<br>Office: Mon–Fri, 10 AM–6 PM<br>Design meetings by appointment</p></div></article>
+<article class="card"><img data-img="teamBilal" alt="Portrait of Bilal Hussain wearing a yellow helmet and safety vest"><div class="pad">
+<h3>Bilal Hussain</h3><div class="role">Site Supervisor</div>
+<p class="meta">DAE Civil · 8 years on site<br>Phone: 0321-0000003 (sample)<br>On site: Mon–Sat, 8 AM–6 PM<br>Daily progress photos to clients</p></div></article>
+<article class="card"><img data-img="teamAyesha" alt="Portrait of Ayesha Khan holding a tablet"><div class="pad">
+<h3>Ayesha Khan</h3><div class="role">Quantity Surveyor / Estimates</div>
+<p class="meta">B.Sc Civil · BOQ &amp; billing<br>Phone: 0321-0000004 (sample)<br>Office: Mon–Sat, 9 AM–5 PM<br>Estimates within 3 working days</p></div></article>
+</div></div></section>
+
+<section style="background:#fff"><div class="wrap">
+<div class="kicker">Client Words</div><h2>Testimonials (sample)</h2>
+<div class="grid">
+<blockquote><div class="stars">★★★★★</div><p>“Grey structure 10 marla ka waqt par complete hua, har haftay photos milti rahi. Rate jo likha tha, wahi raha.”</p><b>— Haji Muhammad Ramzan</b><div class="meta">10 marla, DHA Lahore (sample)</div></blockquote>
+<blockquote><div class="stars">★★★★★</div><p>“Turnkey home handed over in 12 months with a proper snag-list round. Kitchen and tiles finishing is excellent.”</p><b>— Mrs. Shazia Tariq</b><div class="meta">1 kanal, Bahria Town Karachi (sample)</div></blockquote>
+<blockquote><div class="stars">★★★★★</div><p>“Our plaza structure was supervised by their engineer daily. Billing was stage-wise and fully documented.”</p><b>— Chaudhry Naveed Akhtar</b><div class="meta">Commercial plaza, Islamabad (sample)</div></blockquote>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="kicker">FAQ</div><h2>Common questions</h2>
+<details><summary>10 marla ghar bananay mein kitna kharcha aata hai? (sample estimate)</summary><p>At the sample turnkey rate of PKR 6,500/sq ft, a 10 marla plot (2,722 sq ft) with ground + first floor at 90% covered area is about 4,900 sq ft covered — roughly PKR 3.18 crore. Grey structure only at PKR 3,200/sq ft is roughly PKR 1.57 crore. Use the calculator above, then get a written site quotation.</p></details>
+<details><summary>Do you work with material (with-material contract) or labour only?</summary><p>Both options are available (sample). With-material contracts name every brand in writing; labour-only contracts include engineer supervision and quality checks.</p></details>
+<details><summary>How are payments made?</summary><p>Stage-wise (sample): 10% booking, then payments only after each completed stage — foundation, slabs, plaster, flooring and handover — with photos shared before billing.</p></details>
+<details><summary>How long does a house take?</summary><p>Sample timelines: 5 marla turnkey 8–10 months, 10 marla 10–14 months, 1 kanal 14–18 months, depending on design, approvals and weather.</p></details>
+<details><summary>Do you handle map approval (LDA / society NOC)?</summary><p>Yes — drawings and submission support are included in the design package (sample); authority fees are paid by the client at actuals.</p></details>
+<details><summary>Which cities do you serve?</summary><p>Lahore, Karachi and Islamabad in this sample demo. A real company would list its actual service areas here.</p></details>
+<details><summary>Is there a warranty?</summary><p>Sample: 1-year workmanship warranty covering seepage, cracks due to workmanship and fitting defects, recorded on a warranty card at handover.</p></details>
+</div></section>
+
+<section id="quote" style="background:#fff"><div class="wrap">
+<div class="kicker">Free Quote</div><h2>Request a detailed quotation</h2>
+<p class="sub">Fill this form and you will get a confirmation reference immediately. In this demo your enquiry is saved only in this browser (localStorage) and appears in the Admin panel below.</p>
+<form class="panel" id="quoteForm" style="margin-top:1.3rem" novalidate>
+<div class="row">
+<div><label for="qName">Full name *</label><input id="qName" required placeholder="e.g. Muhammad Ali"></div>
+<div><label for="qPhone">Mobile / WhatsApp *</label><input id="qPhone" required placeholder="03XX-XXXXXXX" inputmode="tel"></div></div>
+<div class="row">
+<div><label for="qEmail">Email (optional)</label><input id="qEmail" type="email" placeholder="you@example.com"></div>
+<div><label for="qCity">City *</label><select id="qCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option><option>Other</option></select></div></div>
+<div class="row">
+<div><label for="qArea">Plot location / society *</label><input id="qArea" required placeholder="e.g. DHA Phase 6, Block C"></div>
+<div><label for="qService">Service needed *</label><select id="qService">
+<option>Grey Structure</option><option selected>Turnkey Home</option><option>Renovation</option><option>Commercial Construction</option><option>Design &amp; Map Only</option><option>Site Supervision</option></select></div></div>
+<div class="row">
+<div><label for="qSize">Plot size</label><input id="qSize" type="number" min="0" step="any" placeholder="e.g. 10"></div>
+<div><label for="qUnit">Unit</label><select id="qUnit"><option>Marla</option><option>Kanal</option><option>Square feet</option></select></div></div>
+<div class="row">
+<div><label for="qFloors">Floors planned</label><select id="qFloors"><option>Ground only</option><option selected>Ground + First</option><option>Ground + 2 floors</option><option>Not decided</option></select></div>
+<div><label for="qBudget">Approx. budget (PKR)</label><select id="qBudget"><option>Under 1 crore</option><option>1 – 2 crore</option><option selected>2 – 4 crore</option><option>4 crore+</option><option>Need estimate first</option></select></div></div>
+<div class="row">
+<div><label for="qStart">Want to start</label><select id="qStart"><option>Immediately</option><option selected>Within 1–3 months</option><option>Within 6 months</option><option>Just researching</option></select></div>
+<div><label for="qContact">Best time to call</label><select id="qContact"><option>Morning 9–12</option><option selected>Afternoon 12–5</option><option>Evening 5–8</option><option>WhatsApp only</option></select></div></div>
+<label for="qMsg">Project details</label>
+<textarea id="qMsg" placeholder="Rooms needed, design ready or not, soil test done, any special requirements…"></textarea>
+<p class="err" id="quoteErr"></p>
+<button class="btn" type="submit">Submit Quote Request</button>
+<div id="quoteSuccess"></div>
+</form></div></section>
+
+<section><div class="wrap split">
+<div class="panel"><div class="kicker">Contact</div><h2>Visit our office (sample)</h2>
+<p><b>Buniyaad Builders &amp; Developers</b><br>Office 4, Main Boulevard, Gulberg III,<br>Lahore, Pakistan (sample address)</p>
+<p>Phone / WhatsApp: <b>0321-0000000</b> (sample)<br>Landline: 042-00000000 (sample)<br>Email: info@buniyaadbuilders.example</p>
+<p class="meta">Site visits in Lahore, Karachi &amp; Islamabad by appointment.</p></div>
+<div class="panel"><div class="kicker">Timings</div><h2>Office hours</h2>
+<table style="box-shadow:none;margin:0">
+<tr><td>Monday – Thursday</td><td><b>9:00 AM – 7:00 PM</b></td></tr>
+<tr><td>Friday</td><td><b>9:00 AM – 1:00 PM, 3:00 – 7:00 PM</b></td></tr>
+<tr><td>Saturday</td><td><b>9:00 AM – 7:00 PM</b></td></tr>
+<tr><td>Sunday</td><td><b>11:00 AM – 4:00 PM</b> (meetings only)</td></tr>
+<tr><td>Site work</td><td>Mon–Sat, 8:00 AM – 6:00 PM</td></tr>
+</table></div>
+</div></section>
+
+<section id="admin" style="background:#eef0f3"><div class="wrap">
+<div class="kicker">Admin Demo</div><h2>Admin panel</h2>
+<p class="sub">Demo login — username <b>admin</b>, password <b>admin123</b>. Manage quote enquiries and projects. Data is stored only in this browser.</p>
+<form class="panel" id="loginForm" style="max-width:460px;margin-top:1.2rem">
+<label for="aUser">Username</label><input id="aUser" autocomplete="username" placeholder="admin">
+<label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="admin123">
+<p class="err" id="loginErr"></p><button class="btn dark" type="submit">Login to Admin</button></form>
+
+<div id="adminPanel" class="hidden">
+<div class="adminbar">
+<button class="btn small" type="button" data-admin="enquiries">Enquiries</button>
+<button class="btn small dark" type="button" data-admin="projects">Projects</button>
+<button class="btn small ghost" type="button" data-admin="reset">Reset Demo Data</button>
+<button class="btn small ghost" type="button" data-admin="logout">Logout</button></div>
+<div class="stats" style="margin:0 0 1rem">
+<div class="stat"><b id="stEnq">0</b>Total enquiries</div><div class="stat"><b id="stNew">0</b>New enquiries</div>
+<div class="stat"><b id="stProj">0</b>Projects listed</div><div class="stat"><b id="stWon">0</b>Won jobs</div></div>
+
+<div id="adminEnquiries" class="panel"><h3>Quote enquiries</h3><div class="tablewrap"><table>
+<thead><tr><th>Reference</th><th>Client</th><th>Project</th><th>Budget / Start</th><th>Status</th><th></th></tr></thead>
+<tbody id="enqBody"></tbody></table></div></div>
+
+<div id="adminProjects" class="panel hidden"><h3>Manage projects</h3>
+<form id="projForm"><div class="row">
+<div><label for="pTitle">Project title *</label><input id="pTitle" required placeholder="e.g. 10 Marla Turnkey Home"></div>
+<div><label for="pCity">City</label><select id="pCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option></select></div></div>
+<div class="row">
+<div><label for="pArea">Area</label><input id="pArea" placeholder="e.g. 10 marla"></div>
+<div><label for="pDuration">Duration</label><input id="pDuration" placeholder="e.g. 11 months"></div></div>
+<div class="row">
+<div><label for="pType">Type</label><select id="pType"><option>Turnkey</option><option>Grey Structure</option><option>Renovation</option><option>Commercial</option></select></div>
+<div><label for="pYear">Year</label><input id="pYear" type="number" value="2026"></div></div>
+<p class="err" id="projErr"></p><button class="btn" type="submit">Add Project</button></form>
+<div class="tablewrap"><table><thead><tr><th>Project</th><th>City</th><th>Area</th><th>Duration</th><th></th></tr></thead>
+<tbody id="projBody"></tbody></table></div></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<p><b>Buniyaad Builders — Construction Company, Lahore</b> · Grey structure · Turnkey homes · Renovation · Commercial</p>
+<p>Demo note: This is a sample demo website. Company name, team, phone numbers, rates, projects and testimonials are sample data. Enquiries and admin changes save only in this browser (localStorage) and are not shared with other users or devices. Real saving, client accounts and notifications need a backend/database — that is the next step when a real client is ready. *Warranty terms shown are sample terms.</p>
+<p class="meta">Admin demo login: admin / admin123</p>
+</div></footer>
+
+<div id="lightbox" class="modal hidden"><div class="box">
+<button class="x" id="lbClose" type="button">Close ✕</button>
+<img id="lbImg" alt="Gallery photo enlarged"><p id="lbCap" style="font-weight:650"></p></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="pics4.js"></script><script src="pics5.js"></script><script src="pics6.js"></script><script src="pics7.js"></script><script src="pics8.js"></script><script src="pics9.js"></script><script src="pics10.js"></script><script src="pics11.js"></script><script src="pics12.js"></script><script src="pics13.js"></script><script src="pics14.js"></script><script>(function(){var P=window.__P||[];document.querySelectorAll("img").forEach(function(im){var m=/^__PIC(\d+)__$/.exec(im.getAttribute("src")||"");if(m)im.src=P[+m[1]];});document.querySelectorAll("style").forEach(function(st){st.textContent=st.textContent.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];});});document.querySelectorAll("[style]").forEach(function(el){var v=el.getAttribute("style");if(v&&v.indexOf("__PIC")>-1)el.setAttribute("style",v.replace(/__PIC(\d+)__/g,function(_,n){return P[+n];}));});})();</script><script>
+"use strict";
+var IMG={"hero": window.__P[0], "grey": window.__P[1], "turnkey": window.__P[2], "workers": window.__P[3], "blueprint": window.__P[4], "machinery": window.__P[5], "renovation": window.__P[6], "plaza": window.__P[7], "houseWhite": window.__P[8], "houseBeige": window.__P[9], "foundation": window.__P[10], "tiles": window.__P[11], "teamAhmed": window.__P[12], "teamFatima": window.__P[13], "teamBilal": window.__P[14], "teamAyesha": window.__P[15]};
+var RATES={grey:{label:"Grey Structure",rate:3200},turnkey:{label:"Turnkey Standard",rate:6500},
+premium:{label:"Turnkey Premium",rate:8500},renovation:{label:"Renovation",rate:2800},commercial:{label:"Commercial",rate:5800}};
+var UNITS={marla:272.25,kanal:5445,sqft:1};
+function fmt(n){return "PKR "+Math.round(n).toLocaleString("en-PK");}
+function calcEstimate(size,unit,floors,service){
+  var plotSqft=size*UNITS[unit], covered=plotSqft*floors*0.9, rate=RATES[service].rate;
+  var total=covered*rate;
+  var months=Math.max(3,Math.round(covered/450));
+  return {plotSqft:plotSqft,covered:covered,rate:rate,total:total,months:months,
+    low:total*0.95,high:total*1.08,label:RATES[service].label};
+}
+function makeRef(seed){var n=1000+Math.floor((seed||Math.random())*9000);return "BUN-2026-"+n;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var SEED_PROJECTS=[
+ {id:"p1",title:"1 Kanal Luxury Turnkey Home, DHA Phase 6",city:"Lahore",area:"1 kanal · 7,850 sq ft covered",duration:"14 months",type:"Turnkey",year:2025,img:"houseBeige",desc:"Double-height lobby, designer kitchen, home theatre and landscaped lawn. Handed over with warranty card."},
+ {id:"p2",title:"10 Marla Modern Family Home, Bahria Town",city:"Karachi",area:"10 marla · 4,900 sq ft covered",duration:"11 months",type:"Turnkey",year:2025,img:"houseWhite",desc:"4 bedrooms, family lounge, terrace and car porch. Standard finish package with named material brands."},
+ {id:"p3",title:"Commercial Plaza, Blue Area",city:"Islamabad",area:"22,000 sq ft covered",duration:"18 months",type:"Commercial",year:2024,img:"plaza",desc:"Ground-floor shops with office floors above, glass facade, basement parking and lift provision."}];
+var SEED_ENQ=[
+ {ref:"BUN-2026-1042",name:"Sample Client — Imran Sheikh",phone:"0300-0000000",email:"",city:"Lahore",area:"Johar Town Block H",service:"Turnkey Home",size:"10 Marla",floors:"Ground + First",budget:"2 – 4 crore",start:"Within 1–3 months",contact:"Afternoon 12–5",msg:"Sample enquiry for demo.",status:"New",date:"Sample"},
+ {ref:"BUN-2026-1043",name:"Sample Client — Nadia Aslam",phone:"0322-0000000",email:"",city:"Karachi",area:"Gulshan-e-Iqbal",service:"Renovation",size:"2400 Square feet",floors:"Ground only",budget:"Under 1 crore",start:"Immediately",contact:"WhatsApp only",msg:"Kitchen and two bathrooms (sample).",status:"Contacted",date:"Sample"}];
+function load(key,seed){try{var v=localStorage.getItem(key);if(v)return JSON.parse(v);}catch(e){}
+  try{localStorage.setItem(key,JSON.stringify(seed));}catch(e){} return JSON.parse(JSON.stringify(seed));}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){toast("Browser storage is full — data could not be saved.");}}
+var projects=[],enquiries=[],adminOn=false,lastCalc=null;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");
+  setTimeout(function(){t.classList.add("hidden");},3400);}
+function renderProjects(filter){
+  var g=document.getElementById("projectGrid");var list=projects.filter(function(p){
+    return !filter||filter==="all"||p.city===filter||p.type===filter;});
+  g.innerHTML=list.length?list.map(function(p){
+    var pic=p.img&&IMG[p.img]?'<img src="'+IMG[p.img]+'" alt="'+esc(p.title)+'">':
+      '<div style="aspect-ratio:4/3;background:linear-gradient(135deg,#17202b,#e67e12);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.4rem">BUNIYAAD</div>';
+    return '<article class="card">'+pic+'<div class="pad"><h3>'+esc(p.title)+'</h3>'+
+    '<div class="price">'+esc(p.area)+'</div><p class="meta">'+esc(p.city)+' · '+esc(p.type)+' · Completed in '+esc(p.duration)+' · '+esc(p.year)+'</p>'+
+    '<p>'+esc(p.desc||"Completed and handed over to the client.")+'</p></div></article>';}).join("")
+    :'<p>No projects in this category yet — add one from the Admin panel.</p>';
+}
+function renderAdmin(){
+  document.getElementById("stEnq").textContent=enquiries.length;
+  document.getElementById("stNew").textContent=enquiries.filter(function(e){return e.status==="New";}).length;
+  document.getElementById("stProj").textContent=projects.length;
+  document.getElementById("stWon").textContent=enquiries.filter(function(e){return e.status==="Won";}).length;
+  var statuses=["New","Contacted","Quoted","Won","Lost"];
+  document.getElementById("enqBody").innerHTML=enquiries.length?enquiries.map(function(e,i){
+    return "<tr><td><b>"+esc(e.ref)+"</b><br><span class='meta'>"+esc(e.date)+"</span></td>"+
+    "<td><b>"+esc(e.name)+"</b><br>"+esc(e.phone)+"<br><span class='meta'>"+esc(e.email||"")+"</span></td>"+
+    "<td>"+esc(e.service)+"<br>"+esc(e.size)+" · "+esc(e.floors)+"<br><span class='meta'>"+esc(e.area)+", "+esc(e.city)+"</span><br><span class='meta'>"+esc(e.msg||"")+"</span></td>"+
+    "<td>"+esc(e.budget)+"<br><span class='meta'>"+esc(e.start)+"<br>Call: "+esc(e.contact)+"</span></td>"+
+    "<td><select data-enq-status='"+i+"'>"+statuses.map(function(s){
+      return "<option"+(s===e.status?" selected":"")+">"+s+"</option>";}).join("")+"</select></td>"+
+    "<td><button class='btn small ghost' type='button' data-enq-del='"+i+"'>Delete</button></td></tr>";}).join("")
+    :"<tr><td colspan='6'>No enquiries yet. Submit the quote form above to see one here.</td></tr>";
+  document.getElementById("projBody").innerHTML=projects.map(function(p,i){
+    return "<tr><td><b>"+esc(p.title)+"</b><br><span class='meta'>"+esc(p.type)+" · "+esc(p.year)+"</span></td><td>"+esc(p.city)+
+    "</td><td>"+esc(p.area)+"</td><td>"+esc(p.duration)+"</td>"+
+    "<td><button class='btn small ghost' type='button' data-proj-del='"+i+"'>Delete</button></td></tr>";}).join("");
+}
+function init(){
+  document.querySelectorAll("img[data-img]").forEach(function(im){im.src=IMG[im.getAttribute("data-img")]||"";});
+  projects=load("buniyaad_projects_v1",SEED_PROJECTS);
+  enquiries=load("buniyaad_enquiries_v1",SEED_ENQ);
+  renderProjects("all");renderAdmin();
+  document.getElementById("burger").addEventListener("click",function(){
+    document.getElementById("mainNav").classList.toggle("open");});
+  document.getElementById("mainNav").addEventListener("click",function(){
+    document.getElementById("mainNav").classList.remove("open");});
+  document.getElementById("projFilters").addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-filter]");if(!b)return;
+    this.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");renderProjects(b.getAttribute("data-filter"));});
+  document.getElementById("galleryGrid").addEventListener("click",function(ev){
+    var f=ev.target.closest("figure");if(!f)return;
+    var im=f.querySelector("img");
+    document.getElementById("lbImg").src=im.src;
+    document.getElementById("lbCap").textContent=f.getAttribute("data-cap");
+    document.getElementById("lightbox").classList.remove("hidden");});
+  document.getElementById("lbClose").addEventListener("click",function(){
+    document.getElementById("lightbox").classList.add("hidden");});
+  document.getElementById("lightbox").addEventListener("click",function(ev){
+    if(ev.target===this)this.classList.add("hidden");});
+  document.getElementById("calcForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var size=parseFloat(document.getElementById("calcSize").value);
+    var unit=document.getElementById("calcUnit").value;
+    var floors=parseInt(document.getElementById("calcFloors").value,10);
+    var service=document.getElementById("calcService").value;
+    var err=document.getElementById("calcErr");
+    if(!size||size<=0){err.textContent="Please enter a valid plot size.";return;}
+    err.textContent="";lastCalc={size:size,unit:unit,floors:floors,service:service,
+      r:calcEstimate(size,unit,floors,service)};
+    var r=lastCalc.r;
+    document.getElementById("calcResult").innerHTML=
+      "<span>"+esc(r.label)+" · sample rate PKR "+r.rate.toLocaleString("en-PK")+"/sq ft</span>"+
+      "<b class='big'>"+fmt(r.total)+"</b>"+
+      "<span>Plot: "+Math.round(r.plotSqft).toLocaleString("en-PK")+" sq ft · Covered area (90% × "+floors+" floor"+(floors>1?"s":"")+"): "+
+      Math.round(r.covered).toLocaleString("en-PK")+" sq ft<br>"+
+      "Likely range: "+fmt(r.low)+" – "+fmt(r.high)+"<br>"+
+      "Approx. construction time: "+r.months+" months<br>"+
+      "Sample estimate only — final written quotation after site visit.</span>";});
+  document.getElementById("calcToQuote").addEventListener("click",function(){
+    if(!lastCalc){toast("Pehle calculator se estimate nikaalein, phir ye button dabayein.");return;}
+    var unitName={marla:"Marla",kanal:"Kanal",sqft:"Square feet"}[lastCalc.unit];
+    document.getElementById("qSize").value=lastCalc.size;
+    document.getElementById("qUnit").value=unitName;
+    document.getElementById("qFloors").value=["","Ground only","Ground + First","Ground + 2 floors","Ground + 2 floors"][lastCalc.floors];
+    var svc={grey:"Grey Structure",turnkey:"Turnkey Home",premium:"Turnkey Home",renovation:"Renovation",commercial:"Commercial Construction"}[lastCalc.service];
+    document.getElementById("qService").value=svc;
+    document.getElementById("qMsg").value="Calculator estimate: "+lastCalc.r.label+", "+lastCalc.size+" "+unitName+
+      ", covered approx. "+Math.round(lastCalc.r.covered).toLocaleString("en-PK")+" sq ft, sample estimate "+fmt(lastCalc.r.total)+".";
+    document.getElementById("quote").scrollIntoView({behavior:"smooth"});
+    toast("Estimate quote form mein bhar diya gaya hai.");});
+  document.getElementById("quoteForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var name=document.getElementById("qName").value.trim();
+    var phone=document.getElementById("qPhone").value.trim();
+    var area=document.getElementById("qArea").value.trim();
+    var err=document.getElementById("quoteErr");
+    if(name.length<3){err.textContent="Please enter your full name.";return;}
+    if(phone.replace(/\D/g,"").length<10){err.textContent="Please enter a valid mobile number (e.g. 03XX-XXXXXXX).";return;}
+    if(!area){err.textContent="Please enter your plot location / society.";return;}
+    err.textContent="";
+    var size=document.getElementById("qSize").value;
+    var enq={ref:makeRef(),name:name,phone:phone,
+      email:document.getElementById("qEmail").value.trim(),
+      city:document.getElementById("qCity").value,area:area,
+      service:document.getElementById("qService").value,
+      size:size?size+" "+document.getElementById("qUnit").value:"Not given",
+      floors:document.getElementById("qFloors").value,
+      budget:document.getElementById("qBudget").value,
+      start:document.getElementById("qStart").value,
+      contact:document.getElementById("qContact").value,
+      msg:document.getElementById("qMsg").value.trim(),status:"New",
+      date:new Date().toLocaleString("en-PK")};
+    enquiries.unshift(enq);save("buniyaad_enquiries_v1",enquiries);renderAdmin();
+    document.getElementById("quoteSuccess").innerHTML=
+      "<div class='success'><b>Shukriya, "+esc(name)+"! Your quote request is received.</b><br>"+
+      "Confirmation reference: <b class='ref'>"+esc(enq.ref)+"</b><br>"+
+      esc(enq.service)+" · "+esc(enq.size)+" · "+esc(enq.area)+", "+esc(enq.city)+"<br>"+
+      "Our estimates team (sample) will call "+esc(phone)+" — "+esc(enq.contact)+". "+
+      "In this demo the enquiry is saved in this browser and visible in the Admin panel (admin / admin123).</div>";
+    toast("Quote request submitted — reference "+enq.ref);
+    this.querySelectorAll("input,textarea").forEach(function(f){if(f.id!=="qSize")f.value="";});});
+  document.getElementById("loginForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var u=document.getElementById("aUser").value.trim(),p=document.getElementById("aPass").value;
+    if(u==="admin"&&p==="admin123"){adminOn=true;
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      document.getElementById("loginErr").textContent="";renderAdmin();
+      toast("Welcome, Admin.");}
+    else document.getElementById("loginErr").textContent="Wrong username or password. Demo login: admin / admin123";});
+  document.getElementById("adminPanel").addEventListener("click",function(ev){
+    var delE=ev.target.closest("[data-enq-del]"),delP=ev.target.closest("[data-proj-del]"),
+        act=ev.target.closest("[data-admin]");
+    if(delE){enquiries.splice(+delE.getAttribute("data-enq-del"),1);
+      save("buniyaad_enquiries_v1",enquiries);renderAdmin();toast("Enquiry deleted.");return;}
+    if(delP){projects.splice(+delP.getAttribute("data-proj-del"),1);
+      save("buniyaad_projects_v1",projects);renderAdmin();renderProjects("all");toast("Project deleted.");return;}
+    if(!act)return;var a=act.getAttribute("data-admin");
+    if(a==="enquiries"){document.getElementById("adminEnquiries").classList.remove("hidden");
+      document.getElementById("adminProjects").classList.add("hidden");}
+    if(a==="projects"){document.getElementById("adminProjects").classList.remove("hidden");
+      document.getElementById("adminEnquiries").classList.add("hidden");}
+    if(a==="reset"){projects=JSON.parse(JSON.stringify(SEED_PROJECTS));
+      enquiries=JSON.parse(JSON.stringify(SEED_ENQ));
+      save("buniyaad_projects_v1",projects);save("buniyaad_enquiries_v1",enquiries);
+      renderAdmin();renderProjects("all");toast("Demo data reset to sample projects & enquiries.");}
+    if(a==="logout"){adminOn=false;
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");toast("Logged out.");}});
+  document.getElementById("adminPanel").addEventListener("change",function(ev){
+    var s=ev.target.closest("[data-enq-status]");if(!s)return;
+    enquiries[+s.getAttribute("data-enq-status")].status=s.value;
+    save("buniyaad_enquiries_v1",enquiries);renderAdmin();
+    toast("Enquiry status updated to "+s.value+".");});
+  document.getElementById("projForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var title=document.getElementById("pTitle").value.trim();
+    if(title.length<4){document.getElementById("projErr").textContent="Please enter a project title.";return;}
+    document.getElementById("projErr").textContent="";
+    projects.unshift({id:"p"+Date.now(),title:title,
+      city:document.getElementById("pCity").value,
+      area:document.getElementById("pArea").value.trim()||"Area not given",
+      duration:document.getElementById("pDuration").value.trim()||"—",
+      type:document.getElementById("pType").value,
+      year:document.getElementById("pYear").value||2026,img:"",
+      desc:"Added from the admin panel (demo)."});
+    save("buniyaad_projects_v1",projects);renderAdmin();renderProjects("all");
+    this.reset();document.getElementById("pYear").value=2026;
+    toast("Project added — see it in the Projects section.");});
+}
+if(typeof document!=="undefined"){document.addEventListener("DOMContentLoaded",init);}
+if(typeof module!=="undefined"&&module.exports){module.exports={calcEstimate:calcEstimate,makeRef:makeRef,RATES:RATES};}
+</script></body></html>
